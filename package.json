@@ -1,0 +1,63 @@
+{
+  "name": "@mdelapenya/testcontainers-resend",
+  "version": "0.1.0",
+  "description": "Testcontainers module that mocks the Resend API using Microcks and the official OpenAPI spec",
+  "license": "MIT",
+  "author": "Manuel de la Peña",
+  "homepage": "https://github.com/mdelapenya/testcontainers-node-resend#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdelapenya/testcontainers-node-resend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mdelapenya/testcontainers-node-resend/issues"
+  },
+  "keywords": [
+    "resend",
+    "microcks",
+    "openapi",
+    "mock",
+    "testing",
+    "docker",
+    "testcontainers"
+  ],
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "engines": {
+    "node": ">= 20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "clean": "rimraf build",
+    "build": "npm run clean && tsc --project tsconfig.build.json && shx cp assets/resend.yaml build/resend.yaml",
+    "lint": "eslint \"src/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "test:integration": "vitest run integration",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@microcks/microcks-testcontainers": "^0.3.4",
+    "js-yaml": "^4.1.0",
+    "testcontainers": "11.7.2"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "rimraf": "^6.0.1",
+    "shx": "^0.3.4",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
